@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<title>Kartka świąteczna</title>
+<style>
+    body {
+        background: #e3f2fd;
+        font-family: "Segoe UI", sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .card {
+        width: 450px;
+        padding: 40px;
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        text-align: center;
+        position: relative;
+    }
+
+    /* Śnieg */
+    .snow {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+    .snow span {
+        position: absolute;
+        top: -10px;
+        background: white;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        opacity: 0.9;
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(500px);
+            opacity: 0;
+        }
+    }
+
+    h1 {
+        color: #d32f2f;
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+
+    p {
+        font-size: 18px;
+        color: #444;
+    }
+
+    .tree {
+        margin: 20px auto;
+        width: 0;
+        height: 0;
+        border-left: 80px solid transparent;
+        border-right: 80px solid transparent;
+        border-bottom: 120px solid #2e7d32;
+        position: relative;
+    }
+
+    .tree:before {
+        content: "";
+        position: absolute;
+        top: -80px;
+        left: -60px;
+        border-left: 60px solid transparent;
+        border-right: 60px solid transparent;
+        border-bottom: 90px solid #388e3c;
+    }
+
+    .tree:after {
+        content: "";
+        position: absolute;
+        top: -150px;
+        left: -40px;
+        border-left: 40px solid transparent;
+        border-right: 40px solid transparent;
+        border-bottom: 70px solid #43a047;
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <div class="snow">
+        <!-- Tworzymy wiele płatków śniegu -->
+        <script>
+            for (let i = 0; i < 40; i++) {
+                const flake = document.createElement("span");
+                flake.style.left = Math.random() * 100 + "%";
+                flake.style.animationDuration = (Math.random() * 3 + 2) + "s";
+                flake.style.animationDelay = Math.random() * 5 + "s";
+                document.querySelector(".snow").appendChild(flake);
+            }
+        </script>
+    </div>
+
+    <h1>Wesołych Świąt! 🎄</h1>
+    <div class="tree"></div>
+    <p>Niech te Święta przyniosą Ci radość, spokój i ciepło rodzinnych chwil.</p>
+</div>
+
+</body>
+</html>
